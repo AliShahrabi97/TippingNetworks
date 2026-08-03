@@ -1,0 +1,12 @@
+# Large inputs / intermediate results: regenerate them with the scripts in figures/
+data/
+
+# Local agent instructions
+CLAUDE.md
+**/CLAUDE.md
+
+# Wolfram / OS artefacts
+*.mx
+*.nb.bak
+.DS_Store
+Thumbs.db
