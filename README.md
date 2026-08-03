@@ -13,13 +13,38 @@ domino cascade starting at the source. Above a second critical coupling it does 
 else: the topologically **most distant** node tips first, *remote tipping*, and the cascade then runs *backwards*
 towards the source.
 
-Remote tipping separates the place where a warning is observed from the place where the
-transition happens: early-warning signals such as critical slowing down may build up at the
-forced source node even though tipping occurs *earlier* at a remote node, so monitoring the node
-whose control parameter is changing can fail to anticipate the first tipping event. Since strong
-coupling and structural heterogeneity are common features of critical infrastructure networks,
-climate teleconnections and geophysical systems, this spatial decoupling of indicator and
-transition is a generic vulnerability rather than an artefact of one model.
+Remote tipping separates the place where a warning appears from the place where it is expected.
+The critical slowing down that precedes the first transition shows up at the remote node that
+actually tips, not at the forced source node, whose own dominant timescale diverges — and whose
+variance surges — only much later, when it tips last. Naively one would monitor the source node,
+since it is the node whose control parameter is changing; that monitoring fails, because the
+network has already tipped elsewhere. Since strong coupling and structural heterogeneity are
+common features of critical infrastructure networks, of climate tipping elements coupled through
+atmospheric and oceanic circulation, and of geophysical systems, this spatial decoupling of
+indicator and transition is a generic vulnerability rather than an artefact of one model.
+
+---
+
+## Contents
+
+* [Model, methods, and their implementation](#model-methods-and-their-implementation)
+  * [Local dynamics of a tipping element](#local-dynamics-of-a-tipping-element)
+  * [Coupled network](#coupled-network)
+  * [Fixed points and linear stability](#fixed-points-and-linear-stability)
+  * [Bifurcation branches](#bifurcation-branches)
+  * [Critical coupling strengths](#critical-coupling-strengths)
+  * [Quasi-static forcing protocol](#quasi-static-forcing-protocol)
+  * [Stochastic dynamics and early-warning signals](#stochastic-dynamics-and-early-warning-signals)
+  * [Network ensembles](#network-ensembles)
+  * [Remote tipping probability and remoteness](#remote-tipping-probability-and-remoteness)
+  * [Presentation helpers](#presentation-helpers)
+* [Requirements](#requirements)
+* [Repository layout](#repository-layout)
+* [Which script makes which figure](#which-script-makes-which-figure)
+* [Notes on reproducing specific panels](#notes-on-reproducing-specific-panels)
+* [Are all the fixed points found?](#are-all-the-fixed-points-found)
+* [The two expensive computations](#the-two-expensive-computations)
+* [Citation](#citation)
 
 ---
 
@@ -87,9 +112,9 @@ Local stability follows from the Jacobian
 
 $$J_{ij} = \left[-3a\,(x_i^*-x_0)^2 + b\right]\delta_{ij} + d\,A_{ij} ,$$
 
-a fixed point being stable when $\operatorname{Re}(\lambda_k) < 0$ for all eigenvalues
+a fixed point being stable when $\mathrm{Re}(\lambda_k) < 0$ for all eigenvalues
 $\lambda_k$. The dissipative recovery time is set by the dominant eigenvalue,
-$t_{\mathrm{diss}} \sim 1/|\operatorname{Re}(\lambda_{\max})|$, and critical slowing down appears
+$t_{\mathrm{diss}} \sim 1/|\mathrm{Re}(\lambda_{\max})|$, and critical slowing down appears
 as $\lambda_{\max} \to 0$ on approach to a saddle-node bifurcation.
 
 * `TippingJacobian[A, source, d, r]` — the matrix above, in the same state variables.
